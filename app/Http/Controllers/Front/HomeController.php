@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use App\Models\Layanan;
 
 class HomeController extends Controller
 {
@@ -15,7 +16,12 @@ class HomeController extends Controller
         $clients  = DB::table('clients')->orderBy('order')->get();
         $posts    = DB::table('posts')->orderByDesc('published_at')->limit(3)->get();
 
-        return view('front.home', compact('settings','home','services','clients','posts'));
+        $layanans = Layanan::all();
+       //eturn view('front.home', compact('setting','home','services','clients','posts'));
+       return view('front.home', compact('layanans'));
+
     }
+
+
 }
 

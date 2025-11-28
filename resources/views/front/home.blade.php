@@ -30,54 +30,67 @@
             <h2 class="text-2xl md:text-3xl font-bold">
                 JASA INSTALASI <span class="text-cyan-700">JARINGAN LAN, WIFI & CCTV</span>
             </h2>
-            <p class="mt-3 text-slate-600">Pemasangan profesional, cepat, dan harga terjangkau — untuk kantor, rumah, hingga event.</p>
+            <p class="mt-6 md:mt-8 lg:mt-12 text-slate-600">Pemasangan profesional, cepat, dan harga terjangkau — untuk kantor, rumah, hingga event.</p>
         </div>
     </section>
 
     {{-- SERVICES GRID (rapi & equal height) --}}
-    @php $svc = $services ?? collect(); @endphp
-    <section class="bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-                @forelse($svc as $s)
-                    @php $thumb = $s->thumb ?: '/images/placeholder-service.jpg'; @endphp
+@php $svc = $services ?? collect(); @endphp
+<section class="bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('services.show')
-            ? route('services.show', ['slug'=>$s->slug])
-            : url('/services/'.$s->slug) }}"
-                       class="group rounded-2xl border bg-white hover:shadow-lg transition overflow-hidden flex flex-col h-full">
-
-                    flex flex-col h-full">
-                        {{-- gambar konsisten 16:9, tetap ada meski pakai placeholder --}}
-                        <div class="aspect-[16/9] w-full bg-cover bg-center" style="background-image:url('{{ $thumb }}')"></div>
-
-                        <div class="p-5 flex flex-col flex-1">
-                            <h3 class="text-base font-semibold group-hover:text-cyan-700">{{ $s->title }}</h3>
-
-                            @if(!empty($s->excerpt))
-                                {{-- clamp 3 baris tanpa plugin --}}
-                                <p class="mt-2 text-slate-600"
-                                   style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                                    {{ $s->excerpt }}
-                                </p>
-                            @endif
-
-                            {{-- dorong link ke bawah agar semua kartu sejajar --}}
-                            <span class="mt-auto inline-block pt-3 text-cyan-700">Selengkapnya →</span>
-                        </div>
-                    </a>
-                @empty
-                    @foreach([1,2,3,4] as $i)
-                        <div class="rounded-2xl border p-6 bg-white h-full">
-                            <div class="aspect-[16/9] bg-slate-200 rounded"></div>
-                            <div class="mt-4 h-5 w-40 bg-slate-200 rounded"></div>
-                            <div class="mt-2 h-4 w-56 bg-slate-200 rounded"></div>
-                        </div>
-                    @endforeach
-                @endforelse
-            </div>
+        {{-- ✅ Gambar Tambahan di Atas Grid --}}
+        <div class="mb-6">
+            <img src="{{ asset('images/banner-layanan.jpg') }}"
+                 alt="Banner Layanan"
+                 class="w-full h-auto rounded-xl shadow-md object-cover max-h-80 mx-auto">
         </div>
-    </section>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            @forelse($svc as $s)
+                @php $thumb = $s->thumb ?: '/images/placeholder-service.jpg'; @endphp
+
+                <a href="{{ \Illuminate\Support\Facades\Route::has('services.show')
+                    ? route('services.show', ['slug'=>$s->slug])
+                    : url('/services/'.$s->slug) }}"
+                   class="group rounded-2xl border bg-white hover:shadow-lg transition overflow-hidden flex flex-col h-full">
+
+                    {{-- Gambar utama dari DB --}}
+                    <div class="aspect-[16/9] w-full bg-cover bg-center" style="background-image:url('{{ $thumb }}')"></div>
+
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-semibold group-hover:text-cyan-700">{{ $s->title }}</h3>
+
+                        @if(!empty($s->excerpt))
+                            <p class="mt-2 text-slate-600"
+                               style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                                {{ $s->excerpt }}
+                            </p>
+                        @endif
+
+                        <span class="mt-auto inline-block pt-3 text-cyan-700">Selengkapnya →</span>
+                    </div>
+                </a>
+            @empty
+                @foreach($layanans as $layanan)
+                <div class="col-md-3 mb-4">
+                    <div class="card">
+                    @if($layanan->gambar)
+                        <img src="{{ asset('storage/'.$layanan->gambar) }}" class="card-img-top" alt="{{ $layanan->judul }}">
+                    @endif
+                    <div class="card-body">
+                        <h5 class="card-title">{{ $layanan->judul }}</h5>
+                        <p class="card-text">{{ $layanan->deskripsi }}</p>
+                        <a href="{{ $layanan->link ?? '#' }}" class="btn btn-primary">Lihat</a>
+                    </div>
+                    </div>
+                </div>
+                @endforeach
+            @endforelse
+        </div>
+    </div>
+</section>
+
 
 
     {{-- ABOUT --}}

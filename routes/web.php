@@ -5,7 +5,7 @@ use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Front\ServiceController;
 use App\Http\Controllers\Front\ProjectController;
 use App\Http\Controllers\Front\ContactController;
-
+use App\Http\Controllers\LayananController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -23,3 +23,8 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 // (opsional) alias biar URL lama ikut masuk
 Route::permanentRedirect('/kontak', '/contact');
 Route::permanentRedirect('/contact-us', '/contact');
+
+Route::prefix('admin')->group(function () {
+    Route::resource('layanan', LayananController::class);
+});
+
